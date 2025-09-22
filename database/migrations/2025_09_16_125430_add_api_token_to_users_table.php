@@ -22,7 +22,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('api_token');
+            $table->string('api_token', 80)->unique()->nullable()->after('password');
         });
     }
 };
