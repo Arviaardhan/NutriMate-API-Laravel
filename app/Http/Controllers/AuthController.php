@@ -16,12 +16,13 @@ class AuthController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|unique:users',
-            'password' => 'required|string|min:6|confirmed',
+            'password' => 'required|string|min:6',
             'tanggal_lahir' => 'required|date',
             'berat_badan' => 'required|numeric',
             'tinggi_badan' => 'required|numeric',
             'jenis_kelamin' => 'required|in:male,female',
-            'api_token' => Str::random(60),
+            'activity_id' => 'required|exists:activities,id',
+            'goal_id' => 'required|exists:goals,id',
         ]);
 
         $user = User::create([
@@ -32,16 +33,33 @@ class AuthController extends Controller
             'berat_badan' => $request->berat_badan,
             'tinggi_badan' => $request->tinggi_badan,
             'jenis_kelamin' => $request->jenis_kelamin,
+            'activity_id' => $request->activity_id,
+            'goal_id' => $request->goal_id,
+            'api_token' => Str::random(60),
         ]);
 
         // Buat token untuk API
         // $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Register success',
-            'user' => $user,
-            'token' => $user->api_token, // Ganti $token dengan $api_token
-        ]);
+            'status' => 'success',
+            'message' => 'Registration successful',
+            'data' => [
+                'token' => $user->api_token,
+                'user' => [
+                    'userId' => $user->id,
+                    'email' => $user->email,
+                    'fullName' => $user->name,
+                    'gender' => $user->jenis_kelamin === 'male' ? 1 : 2,
+                    'dateOfBirth' => $user->tanggal_lahir,
+                    'age' => $user->umur,
+                    'activityId' => $user->activity_id,
+                    'goalId' => $user->goal_id,
+                    'weight' => $user->berat_badan,
+                    'height' => $user->tinggi_badan,
+                ],
+            ],
+        ], 201);
     }
 
     // LOGIN
@@ -67,10 +85,24 @@ class AuthController extends Controller
         // $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'message' => 'Login success',
-            'user' => $user,
-            'token' => $user->api_token, // Ganti $token dengan $api_token
-        ]);
+            'status' => 'success',
+            'message' => 'Login successful',
+            'data' => [
+                'token' => $user->api_token,
+                'user' => [
+                    'userId' => $user->id,
+                    'email' => $user->email,
+                    'fullName' => $user->name,
+                    'gender' => $user->jenis_kelamin === 'male' ? 1 : 2,
+                    'dateOfBirth' => $user->tanggal_lahir,
+                    'age' => $user->umur,            // accessor umur dari model
+                    'activityId' => $user->activity_id,
+                    'goalId' => $user->goal_id,
+                    'weight' => $user->berat_badan,
+                    'height' => $user->tinggi_badan,
+                ],
+            ],
+        ], 200);
     }
 
     // LOGOUT

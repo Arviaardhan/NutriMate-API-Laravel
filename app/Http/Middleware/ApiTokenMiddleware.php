@@ -19,7 +19,7 @@ class ApiTokenMiddleware
 
         $token = $request->bearerToken();
 
-        if (!$token || !User::where('api_token', $token)->first()) {
+        if (!$token || ! User::where('api_token', $token)->first()) {
             return response()->json(['message' => 'Unauthorized'], 401);
         }
 

@@ -6,6 +6,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Carbon\Carbon;
+use App\Models\ActivityModel;
+use App\Models\GoalModel;
 
 class User extends Authenticatable
 {
@@ -25,7 +28,28 @@ class User extends Authenticatable
         'berat_badan',
         'tinggi_badan',
         'jenis_kelamin',
+        'api_token',
+        'activity_id',
+        'goal_id',
+        'profile_picture',  
     ];
+
+    protected $appends = ['umur'];
+
+    public function getUmurAttribute()
+    {
+        return Carbon::parse($this->tanggal_lahir)->age;
+    }
+
+    public function activity()
+    {
+        return $this->belongsTo(ActivityModel::class);
+    }
+
+    public function goal()
+    {
+        return $this->belongsTo(GoalModel::class);
+    }
 
     /**
      * The attributes that should be hidden for serialization.
