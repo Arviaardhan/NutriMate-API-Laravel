@@ -29,7 +29,8 @@ Route::middleware(ApiTokenMiddleware::class)->group(function () {
     Route::post('/dashboard/food', [DashboardController::class, 'storeFood']);
     Route::post('/dashboard/activities', [DashboardController::class, 'storeActivity']);
 
-    Route::get('/history', [HistoryController::class, 'show']);
+    Route::get('/history', [HistoryController::class, 'index']);        // semua riwayat
+    Route::get('/history/{id}', [HistoryController::class, 'show']);
 
     Route::get('/profile', [ProfileController::class, 'show']);
     Route::put('/profile', [ProfileController::class, 'update']); 
