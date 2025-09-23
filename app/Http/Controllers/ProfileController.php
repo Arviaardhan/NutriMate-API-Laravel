@@ -20,7 +20,9 @@ class ProfileController extends Controller
         return response()->json([
             'fullName' => $user->name,
             'email' => $user->email,
-            'profilePicture' => $user->profile_picture ?? url('/images/default.jpg'),
+            'profilePicture' => $user->profile_picture
+                ? asset('storage/' . $user->profile_picture) // URL publik otomatis sesuai APP_URL
+                : asset('images/default.jpg'),
             'gender' => $user->jenis_kelamin === 'male' ? 'Male' : 'Female',
             'dateOfBirth' => $user->tanggal_lahir,
             'activity' => $user->activity->name ?? null,
