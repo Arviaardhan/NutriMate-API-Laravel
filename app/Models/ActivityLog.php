@@ -14,4 +14,9 @@ class ActivityLog extends Model
         'name',
         'calories_burned',
     ];
+
+    protected $casts = [
+        'user_id' => 'integer',
+        'calories_burned' => 'integer',
+    ];
 }
