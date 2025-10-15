@@ -35,11 +35,8 @@ class AuthController extends Controller
             'jenis_kelamin' => $request->jenis_kelamin,
             'activity_id' => $request->activity_id,
             'goal_id' => $request->goal_id,
-            'api_token' => Str::random(60),
+            'api_token' => Str::random(60), // Generate API Token
         ]);
-
-        // Buat token untuk API
-        // $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
             'status' => 'success',
@@ -82,8 +79,6 @@ class AuthController extends Controller
         $user->api_token = Str::random(60);
         $user->save();
 
-        // $token = $user->createToken('auth_token')->plainTextToken;
-
         return response()->json([
             'status' => 'success',
             'message' => 'Login successful',
@@ -95,7 +90,7 @@ class AuthController extends Controller
                     'fullName' => $user->name,
                     'gender' => $user->jenis_kelamin === 'male' ? 1 : 2,
                     'dateOfBirth' => $user->tanggal_lahir,
-                    'age' => $user->umur,            // accessor umur dari model
+                    'age' => $user->umur,           
                     'activityId' => $user->activity_id,
                     'goalId' => $user->goal_id,
                     'weight' => $user->berat_badan,
@@ -108,7 +103,16 @@ class AuthController extends Controller
     // LOGOUT
     public function logout(Request $request)
     {
-        $request->user()->currentAccessToken()->delete();
+        $token = $request->bearerToken();
+        if ($token) {
+            $user = User::where('api_token', $token)->first();
+            if ($user) {
+                // Set token menjadi null
+                $user->api_token = null;
+                $user->save();
+            }
+        }
+
         return response()->json(['message' => 'Logged out']);
     }
 }

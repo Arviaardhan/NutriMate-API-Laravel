@@ -17,4 +17,12 @@ class FoodLog extends Model
         'carbs',
         'fat',
     ];
+
+    protected $casts = [
+        'user_id' => 'integer',
+        'calories' => 'integer',
+        'protein'  => 'integer',
+        'carbs'    => 'integer',
+        'fat'      => 'integer',
+    ];
 }

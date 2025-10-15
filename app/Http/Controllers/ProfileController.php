@@ -9,6 +9,11 @@ use App\Models\User;
 
 class ProfileController extends Controller
 {
+    /**
+     * Menampilkan detail profil pengguna yang sedang login.
+     * Endpoint ini dilindungi oleh ApiTokenMiddleware.
+     * * Endpoint: GET /profile
+     */
     public function show(Request $request)
     {
         $user = User::where('api_token', $request->bearerToken())->first();
@@ -32,6 +37,10 @@ class ProfileController extends Controller
         ]);
     }
 
+    /**
+     * Memperbarui informasi profil pengguna yang sedang login (kecuali foto dan password).
+     * Endpoint: PUT /edit-profile
+     */
     public function update(Request $request)
     {
         $user = User::where('api_token', $request->bearerToken())->first();
@@ -40,8 +49,10 @@ class ProfileController extends Controller
             return response()->json(['message' => 'Unauthenticated'], 401);
         }
 
+        // 'sometimes' digunakan agar field tidak wajib diisi dalam request
         $validated = $request->validate([
             'name' => 'sometimes|string|max:255',
+            'email'         => 'sometimes|string|email|max:255|unique:users,email,' . $user->id,
             'tanggal_lahir' => 'sometimes|date',
             'berat_badan' => 'sometimes|numeric',
             'tinggi_badan' => 'sometimes|numeric',
@@ -82,6 +93,10 @@ class ProfileController extends Controller
         ]);
     }
 
+    /**
+     * Mengganti password pengguna setelah memverifikasi password lama.
+     * * Endpoint: PUT /profile/change-password
+     */
     public function updatePassword(Request $request)
     {
         $user = User::where('api_token', $request->bearerToken())->first();
@@ -95,6 +110,7 @@ class ProfileController extends Controller
             'new_password' => ['required', Password::defaults()],
         ]);
 
+        // Cek password lama
         if (!Hash::check($request->current_password, $user->password)) {
             return response()->json(['message' => 'Current password is incorrect'], 422);
         }
