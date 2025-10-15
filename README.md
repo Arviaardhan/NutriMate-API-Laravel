@@ -1,66 +1,148 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# healthy\_web
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+[](https://www.google.com/search?q=https://github.com/username/healthy_web)
+[](https://laravel.com/)
 
-## About Laravel
+Aplikasi *backend* web yang dibangun menggunakan **Laravel** framework. Proyek ini berfungsi sebagai API layanan kesehatan untuk membantu pengguna dalam memantau dan mengelola tujuan kesehatan (**Goal**) dan aktivitas harian (**Activity**).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🚀 Instalasi dan Setup Awal
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Ikuti langkah-langkah berikut untuk menjalankan proyek ini di lingkungan pengembangan lokal Anda.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Prasyarat
 
-## Learning Laravel
+Pastikan sistem Anda memiliki prasyarat berikut:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+  * **PHP** (Versi yang didukung oleh Laravel 10)
+  * **Composer**
+  * **Database** (MySQL, PostgreSQL, atau lainnya)
+  * **Git**
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 1\. Kloning Repositori
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Buka terminal atau *command prompt*, lalu kloning repositori GitHub ini:
 
-## Laravel Sponsors
+```bash
+git clone https://github.com/username/healthy_web.git
+cd healthy_web
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 2\. Instalasi Dependensi PHP
 
-### Premium Partners
+Gunakan **Composer** untuk mengunduh semua *package* dan dependensi PHP yang diperlukan proyek:
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+```bash
+composer install
+```
 
-## Contributing
+### 3\. Konfigurasi Lingkungan
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Salin file lingkungan contoh (`.env.example`) dan buat file `.env` baru. File ini akan menyimpan konfigurasi spesifik lingkungan Anda:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 4\. Konfigurasi Kunci Aplikasi & Database
 
-## Security Vulnerabilities
+Buka file `.env` dan lakukan langkah-langkah berikut:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1.  **Generate Kunci Aplikasi**:
 
-## License
+    ```bash
+    php artisan key:generate
+    ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+2.  **Konfigurasi Database**:
+    Sesuaikan detail koneksi database Anda (misalnya, untuk MySQL):
+
+    ```dotenv
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=healthy_web_db # Ganti dengan nama database Anda
+    DB_USERNAME=root         # Ganti dengan username Anda
+    DB_PASSWORD=             # Ganti dengan password Anda
+    ```
+
+### 5\. Migrasi Database
+
+Jalankan migrasi database untuk membuat semua tabel yang dibutuhkan di database Anda:
+
+```bash
+php artisan migrate
+```
+
+> **Opsional**: Jika Anda memiliki data awal yang perlu diisi, jalankan *seeder*:
+>
+> ```bash
+> php artisan db:seed
+> ```
+
+### 6\. Menjalankan Server Pengembangan
+
+Jalankan aplikasi dengan server pengembangan bawaan Laravel:
+
+```bash
+php artisan serve
+```
+
+Aplikasi kini dapat diakses di `http://127.0.0.1:8000` dan API sudah siap digunakan.
+
+-----
+
+## 🏛️ Struktur Proyek dan Komponen Inti
+
+Proyek ini dibangun dengan fokus pada arsitektur API, di mana logika utama dikelola oleh *Controllers* yang berinteraksi dengan *Models* dan Database melalui *Migrations*.
+
+### 1\. Modul Otentikasi (Auth)
+
+Sistem otentikasi dikelola menggunakan token API, yang disimpan di kolom `api_token` pada tabel `users`.
+
+| Komponen | Deskripsi |
+| :--- | :--- |
+| **Model** (`app/Models/User.php`) | Representasi tabel `users`. Mencakup detail seperti `api_token` dan `profile_picture`. |
+| **Controller** (`app/Http/Controllers/AuthController.php`) | Menangani *endpoint* **Login** (`login`) dan **Register** (`register`), serta proses otentikasi. |
+| **Migrations** | Digunakan untuk membuat tabel `users` dan menambahkan kolom `api_token` dan `profile_picture` (berdasarkan `2025_09_16_125430_add_api_token_to_users_table.php` dan `2025_09_22_200031_add_profile_picture_to_users_table.php`). |
+
+### 2\. Data Master & Log (Goals dan Activities)
+
+Ini adalah modul inti aplikasi untuk memantau aktivitas kesehatan pengguna.
+
+| Komponen | Deskripsi |
+| :--- | :--- |
+| **Models** | `GoalModel.php`, `ActivityModel.php`, `ActivityLog.php`, `FoodLog.php`. Model-model ini mendefinisikan struktur data untuk tujuan, jenis aktivitas, log aktivitas harian, dan log asupan makanan. |
+| **Controller (List)** (`app/Http/Controllers/ListController.php`) | Bertanggung jawab atas operasi CRUD untuk data master seperti **Goal** dan **Activity**. |
+| **Migrations** | Skema database untuk `goals`, `activities`, `activity_logs`, dan `food_logs` (berdasarkan file seperti `2025_09_21_121944_create_goals_table.php`, dll.). |
+
+### 3\. Modul Antarmuka dan Laporan
+
+| Komponen | Deskripsi |
+| :--- | :--- |
+| **Controller (Dashboard)** (`app/Http/Controllers/DashboardController.php`) | Menyediakan *endpoint* API untuk mengambil data ringkasan, statistik, atau progres terkini untuk ditampilkan pada *dashboard* pengguna. |
+| **Controller (History)** (`app/Http/Controllers/HistoryController.php`) | Mengelola *endpoint* untuk mengakses dan menampilkan riwayat aktivitas dan log pengguna, termasuk pengambilan riwayat berdasarkan ID. |
+| **Controller (Profile)** (`app/Http/Controllers/ProfileController.php`) | Menangani fungsionalitas untuk melihat dan memperbarui informasi profil pengguna yang terotentikasi. |
+| **Controller (Smart Meal)** (`app/Http/Controllers/SmartMealController.php`) | Berisi logika untuk fitur terkait perencanaan atau rekomendasi makanan pintar (*smart meal*). |
+
+-----
+
+## 🔑 API Routes (`routes/api.php`)
+
+Semua *endpoint* API didefinisikan dalam `routes/api.php`. Sebagian besar rute dilindungi oleh *middleware* `ApiTokenMiddleware` yang memastikan setiap permintaan memiliki token otentikasi yang valid.
+
+| Kategori | Contoh Endpoint | Controller Terkait |
+| :--- | :--- | :--- |
+| **Auth** | `POST /api/register`, `POST /api/login` | `AuthController` |
+| **Goals** | `GET /api/goals`, `POST /api/goals` | `ListController` |
+| **Activities** | `GET /api/activities`, `POST /api/activities` | `ListController` |
+| **Logs** | `POST /api/activity-log`, `POST /api/food-log` | `ListController` (atau spesifik) |
+| **Dashboard** | `GET /api/dashboard` | `DashboardController` |
+| **History** | `GET /api/history`, `GET /api/history/{id}` | `HistoryController` |
+| **Profile** | `GET /api/profile`, `POST /api/profile` | `ProfileController` |
+| **Smart Meal** | `GET /api/smart-meals` | `SmartMealController` |
+
+-----
+
+## 🤝 Kontribusi
+
+Selamat datang untuk semua kontribusi\! Silakan buka *issue* atau *pull request* untuk perbaikan, penambahan fitur, atau laporan *bug*.
