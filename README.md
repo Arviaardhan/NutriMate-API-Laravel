@@ -22,7 +22,7 @@ Proyek ini telah diuji dengan konfigurasi lingkungan sebagai berikut:
 ### 1\. Kloning Repositori & Instalasi Dependensi
 
 ```bash
-git clone https://github.com/username/healthy_web.git
+https://github.com/Arviaardhan/Nutrimat_API.git
 cd healthy_web
 composer install
 ```
