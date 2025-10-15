@@ -1,15 +1,9 @@
-Tentu, saya akan memperbarui *draft* `README.md` Anda. Saya akan memasukkan detail konfigurasi Laravel yang spesifik (Auth Guard, CORS, dan *routing* di `bootstrap/app.php`), serta menyusun ulang penjelasan fitur sesuai urutan alur pengguna.
-
-Berikut adalah *draft* final `README.md` yang siap Anda gunakan:
-
------
-
 # healthy\_web API Backend
 
 [](https://www.google.com/search?q=https://github.com/username/healthy_web)
 [](https://laravel.com/)
 
-Aplikasi **Healthy Web** adalah *backend* API berbasis Laravel yang menyediakan layanan untuk melacak dan mengelola kesehatan, nutrisi, dan aktivitas pengguna, termasuk integrasi kalkulasi nutrisi otomatis (BMR) dan fitur AI.
+Aplikasi **Healthy Web** adalah *Back-End* API dari Website Nutrimate.my.id yang berbasis Laravel yang menyediakan layanan untuk melacak dan mengelola kesehatan, nutrisi, dan aktivitas pengguna, termasuk integrasi kalkulasi nutrisi otomatis (BMR).
 
 ### ℹ️ Versi Lingkungan Pengembangan
 
