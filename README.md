@@ -1,9 +1,9 @@
-# healthy\_web API Backend
+# Nutrimat_API Backend 
 
 [](https://www.google.com/search?q=https://github.com/username/healthy_web)
 [](https://laravel.com/)
 
-Aplikasi **Healthy Web** adalah *Back-End* API dari Website Nutrimate.my.id yang berbasis Laravel yang menyediakan layanan untuk melacak dan mengelola kesehatan, nutrisi, dan aktivitas pengguna, termasuk integrasi kalkulasi nutrisi otomatis (BMR).
+**Nutrimat_API** adalah *Back-End* API dari Website **Nutrimate.my.id** yang berbasis **Laravel** yang menyediakan layanan untuk melacak dan mengelola kesehatan, nutrisi, dan aktivitas pengguna, termasuk integrasi kalkulasi nutrisi otomatis (BMR).
 
 ### ℹ️ Versi Lingkungan Pengembangan
 
