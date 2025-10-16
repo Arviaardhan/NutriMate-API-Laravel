@@ -1,13 +1,6 @@
-# NutriMate-API-Laravel Backend 
+# NutriMate-API-Laravel: Dokumentasi Teknis Backend
 
-[](https://www.google.com/search?q=https://github.com/username/healthy_web)
-[](https://laravel.com/)
-
-**NutriMate-API-Laravel** adalah *Back-End* API dari Website **Nutrimate.my.id** yang berbasis **Laravel** yang menyediakan layanan untuk melacak dan mengelola kesehatan, nutrisi, dan aktivitas pengguna, termasuk integrasi kalkulasi nutrisi otomatis (BMR).
-
-### ℹ️ Versi Lingkungan Pengembangan
-
-Proyek ini telah diuji dengan konfigurasi lingkungan sebagai berikut:
+**NutriMate-API-Laravel** adalah *Back-End* RESTful API berbasis **Laravel** untuk platform **Nutrimate.my.id**. API ini berfungsi sebagai pusat data dan logika bisnis untuk melacak kesehatan, nutrisi, dan aktivitas pengguna, dengan fitur inti berupa kalkulasi nutrisi otomatis (BMR).
 
 | Komponen | Versi |
 | :--- | :--- |
@@ -17,24 +10,52 @@ Proyek ini telah diuji dengan konfigurasi lingkungan sebagai berikut:
 
 -----
 
-## 🚀 Instalasi dan Setup Awal
+## 🚀 Setup Proyek (Untuk Pengembang)
 
-### 1\. Kloning Repositori & Instalasi Dependensi
+Bagian ini memandu instalasi dan konfigurasi awal proyek.
+
+### 1\. Kloning dan Instalasi Dependensi
+
+Kloning repositori dan instal semua paket yang diperlukan melalui Composer.
 
 ```bash
-https://github.com/Arviaardhan/NutriMate-API-Laravel.git
-cd healthy_web
+git clone https://github.com/Arviaardhan/NutriMate-API-Laravel.git
+cd NutriMate-API-Laravel
 composer install
 ```
 
 ### 2\. Konfigurasi Lingkungan
 
-Salin `.env.example`, *generate* kunci aplikasi, dan atur detail database Anda di file `.env`:
+Salin file contoh lingkungan, *generate* kunci aplikasi, dan atur kredensial database Anda di file `.env`.
 
 ```bash
 cp .env.example .env
 php artisan key:generate
 ```
+
+#### Detail Konfigurasi Database (`.env`) 📝
+
+Setelah menyalin `.env.example`, Anda harus mengisi variabel koneksi database. Pastikan MySQL di XAMPP Anda sudah berjalan.
+
+```dotenv
+# .env (Contoh Konfigurasi Database MySQL)
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nutrimate_db_nama
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+| Variabel | Deskripsi | Nilai Umum (XAMPP) |
+| :--- | :--- | :--- |
+| **`DB_CONNECTION`** | Tipe koneksi database yang digunakan. | `mysql` |
+| **`DB_HOST`** | Host server database lokal Anda. | `127.0.0.1` atau `localhost` |
+| **`DB_PORT`** | Port database. | `3306` |
+| **`DB_DATABASE`** | **Nama database** yang harus Anda buat di phpMyAdmin. | *`nutrimate_db_nama`* |
+| **`DB_USERNAME`** | Nama pengguna database Anda. | `root` |
+| **`DB_PASSWORD`** | Kata sandi database. Kosong jika menggunakan konfigurasi default XAMPP. | (kosong) |
 
 ### 3\. Migrasi Database
 
@@ -50,19 +71,14 @@ Untuk mengaktifkan otentikasi API Token dan memastikan API dapat diakses oleh *f
 
 #### A. Konfigurasi Auth Guard (`config/auth.php`)
 
-Tambahkan *guard* `api` dengan *driver* `token` untuk mengaktifkan mekanisme otentikasi API Token:
+Tambahkan *guard* `api` dengan *driver* **`token`** untuk mengaktifkan mekanisme otentikasi API Token:
 
 ```php
-// config/auth.php
-
+// config/auth.php - Bagian 'guards'
 'guards' => [
-    'web' => [
-        'driver' => 'session',
-        'provider' => 'users',
-    ],
-    // Tambahkan konfigurasi 'api' ini
+    // ...
     'api' => [
-        'driver' => 'token',
+        'driver' => 'token', // Menggunakan API Token
         'provider' => 'users',
         'hash' => false,
     ],
@@ -71,29 +87,22 @@ Tambahkan *guard* `api` dengan *driver* `token` untuk mengaktifkan mekanisme ote
 
 #### B. Aktivasi CORS Global (`bootstrap/app.php`)
 
-Tambahkan `api: __DIR__.'/../routes/api.php'` pada konfigurasi *routing* dan `HandleCors::class` sebagai *global middleware* di `bootstrap/app.php` agar API dapat diakses oleh domain *frontend* yang berbeda:
+Tambahkan *import* `HandleCors` dan *prepend* sebagai *global middleware* agar API dapat diakses oleh semua *Origin*. Pastikan *routing* API juga terdaftar.
 
 ```php
 // bootstrap/app.php
 
-use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\HandleCors; // Import HandleCors
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__.'/../routes/web.php',
-        api: __DIR__.'/../routes/api.php', // Pastikan baris ini ada
-        commands: __DIR__.'/../routes/console.php',
-        health: '/up',
+        // Pastikan baris ini ada:
+        api: __DIR__.'/../routes/api.php', 
+        // ...
     )
     ->withMiddleware(function (Middleware $middleware) {
         // Prepend HandleCors agar berjalan di awal setiap request API
         $middleware->prepend(HandleCors::class); 
-    })
-    ->withExceptions(function (Exceptions $exceptions) {
-        // ...
     })->create();
 ```
 
@@ -101,157 +110,86 @@ return Application::configure(basePath: dirname(__DIR__))
 
 ### 5\. Menjalankan Server
 
+Jalankan *server* pengembangan Laravel untuk mulai menguji *endpoint* API Anda.
+
 ```bash
 php artisan serve
 ```
 
 -----
 
-## 🏛️ Relasi Utama Database
+## 🏛️ Desain Database (Relasi Utama)
 
-Semua data (log harian, tujuan, dan resep) terikat secara eksklusif kepada satu `User` (relasi **One-to-Many**).
+Proyek ini menggunakan desain relasi **One-to-Many** di mana semua data pengguna (Log, Tujuan, Resep) terikat secara eksklusif kepada satu entitas **`User`**.
 
-| Tabel Utama | Relasi Kunci | Keterangan |
+| Tabel Utama | Relasi Kunci | Deskripsi |
 | :--- | :--- | :--- |
-| `users` | `1:M` | Semua data log, tujuan, resep, dan aktivitas yang dipilih terikat ke `users.id`. |
-| `goals` | `M:1` ke `users` | Tujuan kesehatan spesifik per pengguna (diset saat registrasi). |
-| `activities` | `M:1` ke `users` | Tingkat aktivitas yang dipilih per pengguna (diset saat registrasi). |
-| `food_logs` | `M:1` ke `users` | Log Makanan Harian. Data ini menjadi bagian dari **Halaman Riwayat**. |
-| `activity_logs` | `M:1` ke `users` | Log Aktivitas Harian. Data ini menjadi bagian dari **Halaman Riwayat**. |
-| `smart_meals` | `M:1` ke `users` | Resep masakan yang disimpan atau dibuat (**Smart Meal**) oleh pengguna. |
+| **`users`** | `1:M` | Basis data pengguna. Semua data turunan terikat ke `users.id`. |
+| **`goals`** | `M:1` ke `users` | Tujuan kesehatan (e.g., *maintenance*, *gain*, *loss*) per pengguna. |
+| **`activities`** | `M:1` ke `users` | Tingkat aktivitas (e.g., *sedentary*, *active*) per pengguna. |
+| **`food_logs`** | `M:1` ke `users` | Catatan Makanan Harian. Diarsipkan ke riwayat setelah 24 jam. |
+| **`activity_logs`** | `M:1` ke `users` | Catatan Aktivitas Harian. Diarsipkan ke riwayat setelah 24 jam. |
+| **`smart_meals`** | `M:1` ke `users` | Resep masakan kustom yang disimpan oleh pengguna. |
 
 -----
 
-## 🔑 API Routes (`routes/api.php`)
+## 🔑 Struktur API & Otentikasi
 
-Semua *endpoint* yang sensitif dilindungi oleh `ApiTokenMiddleware`.
+Semua *route* API terdaftar dalam `routes/api.php`.
 
-### ApiTokenMiddleware
+### Middleware Otentikasi
 
-*Middleware* ini memverifikasi keberadaan dan keabsahan `api_token` yang dikirim melalui *header* `Authorization: Bearer <token>`.
+Sebagian besar *endpoint* yang sensitif dilindungi oleh **`ApiTokenMiddleware`**.
 
-```php
-// app/Http/Middleware/ApiTokenMiddleware.php
-// ...
-public function handle(Request $request, Closure $next): Response
-{
-    $token = $request->bearerToken();
-    if (!$token || ! User::where('api_token', $token)->first()) {
-        return response()->json(['message' => 'Unauthorized'], 401);
-    }
-    return $next($request);
-}
-```
+**Cara Kerja `ApiTokenMiddleware`:**
+Middleware ini memverifikasi keberadaan dan keabsahan `api_token` yang dikirim melalui *header*:
 
-### Endpoint Penuh
+`Authorization: Bearer <token>`
 
-```php
-<?php
+Jika token tidak valid atau tidak ada, respons **`401 Unauthorized`** akan dikembalikan.
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ListController;
-use App\Http\Controllers\DashboardController;
-use App\Http\Controllers\SmartMealController;
-use App\Http\Controllers\HistoryController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Middleware\ApiTokenMiddleware;
+### Pengelompokan Endpoint
 
-// List Global (Tidak memerlukan otentikasi)
-// Digunakan untuk mengambil daftar Goal dan Activity yang tersedia saat Register
-Route::prefix('list')->group(function () {
-    Route::get('/activity', [ListController::class, 'activities']); 
-    Route::get('/goal', [ListController::class, 'goals']);     
-});
-
-// Otentikasi (Tidak memerlukan otentikasi)
-Route::post('/register', [AuthController::class, 'register'])->name('register');
-Route::post('/login', [AuthController::class, 'login'])->name('login');
-
-// Rute Terproteksi (Membutuhkan ApiTokenMiddleware)
-Route::middleware(ApiTokenMiddleware::class)->group(function () {
-    
-    // Auth & Profile
-    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::get('/profile', [ProfileController::class, 'show']);
-    Route::put('/edit-profile', [ProfileController::class, 'update']); 
-    Route::put('/profile/change-photo', [ProfileController::class, 'updatePhoto']);
-    Route::put('/profile/change-password', [ProfileController::class, 'updatePassword']);
-
-    // Dashboard & Food/Activity Log CRUD
-    Route::get('/dashboard', [DashboardController::class, 'index']);
-
-    Route::post('/dashboard/food', [DashboardController::class, 'storeFood']);
-    Route::put('/dashboard/food/{idFood}', [DashboardController::class, 'updateFood']);
-    Route::delete('/dashboard/food/{idFood}', [DashboardController::class, 'deleteFood']);
-
-    Route::post('/dashboard/activities', [DashboardController::class, 'storeActivity']);
-    Route::put('/dashboard/activities/{idActivity}', [DashboardController::class, 'updateActivity']);
-    Route::delete('/dashboard/activities/{idActivity}', [DashboardController::class, 'deleteActivity']);
-
-    // History
-    Route::get('/history', [HistoryController::class, 'index']);      
-    Route::get('/history/{id}', [HistoryController::class, 'show']);
-
-    // Smart Meal
-    Route::prefix('smart-meal')->group(function () {
-        Route::get('/all', [SmartMealController::class, 'index']);
-        Route::get('/{idMeal}', [SmartMealController::class, 'show']);
-        Route::post('/save-meal', [SmartMealController::class, 'storeMeal']);
-        Route::put('/edit-meal/{idMeal}', [SmartMealController::class, 'updateMeal']);
-        Route::delete('/delete-meal/{idMeal}', [SmartMealController::class, 'destroyMeal']);
-    });
-});
-
-```
------
-
-## 💡 Fitur Inti & Alur Pengguna
-
-Proyek ini dirancang mengikuti alur pengguna yang terfokus pada pendaftaran yang komprehensif, pemantauan harian, dan analisis riwayat.
-
-### 1\. Otentikasi dan Kalkulasi BMR
-
-**(Controller: `AuthController`, Models: `User`, `ActivityModel`, `GoalModel`)**
-
-  * **Pendaftaran (Register)**: Ini adalah langkah paling penting. Pengguna tidak hanya mendaftar, tetapi juga menginput data fisik (**Berat Badan**, **Tinggi Badan**, **Umur**), serta memilih **Goal** (tujuan, e.g., menaikkan berat badan) dan **Activity** (tingkat aktivitas, e.g., sangat aktif) yang disediakan oleh `ActivityModel` dan `GoalModel`.
-  * **Kalkulasi Otomatis (BMR)**: Setelah *register*, *backend* Laravel secara otomatis menghitung **BMR (Basal Metabolic Rate)** dan **Total Kebutuhan Nutrisi Harian** (Kalori, Protein, Karbohidrat, Lemak) menggunakan rumus BMR. Hasil kalkulasi ini disimpan dan akan langsung ditampilkan di **Dashboard**.
-
-### 2\. Dashboard
-
-**(Controller: `DashboardController`)**
-
-  * Setelah *login*, pengguna langsung menuju *Dashboard*.
-  * **Kebutuhan Nutrisi**: Menampilkan total Kalori, Protein, Karbohidrat, dan Lemak yang harus dipenuhi hari itu, berdasarkan data kalkulasi BMR dari saat *register*.
-  * **Log Harian (Activity & Food)**: Pengguna dapat menambahkan **Activity Log** dan **Food Log** yang dilakukan pada hari itu (CRUD API tersedia).
-      * **Bantuan AI**: Pengisian *Activity* dan *Food Log* dapat dibantu oleh AI untuk mempermudah pencatatan.
-      * **Siklus 24 Jam**: Data log yang dicatat di *Dashboard* hanya aktif selama **24 jam**. Setelah itu, log tersebut akan hilang dari *Dashboard* dan secara otomatis **diarsipkan ke Halaman Riwayat**.
-
-### 3\. Nutrimat AI (Chatbot)
-
-Fitur *chatbot* yang dirancang untuk edukasi nutrisi.
-
-  * **Fungsi**: Memungkinkan pengguna untuk berinteraksi, mengobrol, dan menanyakan pertanyaan spesifik seputar kesehatan, nutrisi, atau makanan.
-
-### 4\. Smart Meal
-
-**(Controller: `SmartMealController`)**
-
-Fitur untuk perencanaan makanan dan resep.
-
-  * **Fungsi**: Digunakan untuk menyimpan, mengelola, dan menambahkan resep masakan pribadi per pengguna.
-  * **Bantuan AI**: AI dapat membantu dalam proses pembuatan resep masakan baru, misalnya dengan memberikan saran bahan atau menghitung kandungan nutrisi resep tersebut.
-
-### 5\. Halaman Riwayat
-
-**(Controller: `HistoryController`)**
-
-  * **Fungsi**: Halaman arsip permanen. Menyimpan semua **Activity Log** dan **Food Log** yang telah melewati batas 24 jam di *Dashboard*. Ini memungkinkan pengguna melihat tren dan performa kesehatan jangka panjang.
-
-### 6\. Profil
-
-**(Controller: `ProfileController`)**
-
-  * **Fungsi**: Memungkinkan pengguna untuk melihat data profil mereka dan melakukan **Edit Profile** (memperbarui tinggi/berat, mengubah kata sandi, atau mengganti foto).
+| Kategori Route | Controller Terkait | Otentikasi Diperlukan? | Fungsi Utama |
+| :--- | :--- | :--- | :--- |
+| `/list` | `ListController` | Tidak | Mengambil daftar *Goal* dan *Activity* yang digunakan saat registrasi. |
+| `/register`, `/login` | `AuthController` | Tidak | Proses Otentikasi. *Register* juga memicu kalkulasi BMR. |
+| `/logout`, `/profile` | `AuthController`, `ProfileController` | **Ya** | Mengelola sesi dan informasi profil pengguna. |
+| `/dashboard` | `DashboardController` | **Ya** | Mengambil data kebutuhan nutrisi harian dan mengelola **CRUD Food/Activity Log harian**. |
+| `/history` | `HistoryController` | **Ya** | Mengambil data log makanan dan aktivitas yang sudah diarsipkan. |
+| `/smart-meal` | `SmartMealController` | **Ya** | Mengelola **CRUD** resep masakan pribadi. |
 
 -----
+
+## 💡 Fitur Inti & Alur Logika
+
+Berikut adalah fitur utama yang didukung oleh API dan alur logika yang penting untuk dipahami.
+
+### 1\. Otentikasi dan Kalkulasi Nutrisi (BMR)
+
+| Alur | Controller & Logika |
+| :--- | :--- |
+| **Register** | `AuthController@register` |
+| **Logika Inti** | Selain membuat entri `User`, *backend* melakukan **Kalkulasi Otomatis BMR** berdasarkan *data fisik* (berat, tinggi, umur) dan pilihan **Goal/Activity** pengguna. Hasilnya (total Kalori, Protein, dll.) disimpan di *database* dan menjadi referensi untuk *Dashboard*. |
+
+### 2\. Dashboard dan Siklus Log Harian
+
+| Alur | Controller & Logika |
+| :--- | :--- |
+| **Dashboard** | `DashboardController` |
+| **Log Harian** | Pengguna mencatat `food_logs` dan `activity_logs`. Data ini **hanya tampil** di *Dashboard* selama **24 jam**. |
+| **Arsip Otomatis** | Log yang melewati batas **24 jam** secara logika dianggap telah selesai dan akan **diarsipkan** untuk kemudian diakses melalui Halaman Riwayat. |
+
+### 3\. Smart Meal (Resep)
+
+| Alur | Controller & Logika |
+| :--- | :--- |
+| **Pengelolaan Resep** | `SmartMealController` |
+| **Fungsi** | Menyediakan **CRUD** penuh bagi pengguna untuk menyimpan dan mengelola resep masakan pribadi (`smart_meals`). |
+
+### 4\. Riwayat
+
+| Alur | Controller & Logika |
+| :--- | :--- |
+| **Riwayat** | `HistoryController` |
+| **Fungsi** | Menyediakan akses ke arsip permanen dari semua `food_logs` dan `activity_logs` yang telah melewati siklus 24 jam *Dashboard*. |
