@@ -1,9 +1,9 @@
-# Nutrimat_API Backend 
+# NutriMate-API-Laravel Backend 
 
 [](https://www.google.com/search?q=https://github.com/username/healthy_web)
 [](https://laravel.com/)
 
-**Nutrimat_API** adalah *Back-End* API dari Website **Nutrimate.my.id** yang berbasis **Laravel** yang menyediakan layanan untuk melacak dan mengelola kesehatan, nutrisi, dan aktivitas pengguna, termasuk integrasi kalkulasi nutrisi otomatis (BMR).
+**NutriMate-API-Laravel** adalah *Back-End* API dari Website **Nutrimate.my.id** yang berbasis **Laravel** yang menyediakan layanan untuk melacak dan mengelola kesehatan, nutrisi, dan aktivitas pengguna, termasuk integrasi kalkulasi nutrisi otomatis (BMR).
 
 ### ℹ️ Versi Lingkungan Pengembangan
 
@@ -22,7 +22,7 @@ Proyek ini telah diuji dengan konfigurasi lingkungan sebagai berikut:
 ### 1\. Kloning Repositori & Instalasi Dependensi
 
 ```bash
-https://github.com/Arviaardhan/Nutrimat_API.git
+https://github.com/Arviaardhan/NutriMate-API-Laravel.git
 cd healthy_web
 composer install
 ```
