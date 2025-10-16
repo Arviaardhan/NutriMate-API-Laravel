@@ -6,6 +6,11 @@ use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * Seeder utama aplikasi.
+ * Memanggil Seeder statis (Activity, Goal).
+ */
+
 class DatabaseSeeder extends Seeder
 {
     /**
@@ -21,8 +26,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call([
-            ActivitySeeder::class,
-            GoalSeeder::class,
+            ActivitySeeder::class, // Data Statis untuk Tingkat Aktivitas
+            GoalSeeder::class, // Data Statis untuk Tujuan Kesehatan
         ]);
     }
 }
