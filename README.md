@@ -1,66 +1,195 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NutriMate-API-Laravel: Dokumentasi Teknis Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**NutriMate-API-Laravel** adalah *Back-End* RESTful API berbasis **Laravel** untuk platform **Nutrimate.my.id**. API ini berfungsi sebagai pusat data dan logika bisnis untuk melacak kesehatan, nutrisi, dan aktivitas pengguna, dengan fitur inti berupa kalkulasi nutrisi otomatis (BMR).
 
-## About Laravel
+| Komponen | Versi |
+| :--- | :--- |
+| **PHP** | 8.2.11 |
+| **Laravel Installer** | 1.3.3 |
+| **Composer** | 2.6.5 |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+-----
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚀 Setup Proyek (Untuk Pengembang)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Bagian ini memandu instalasi dan konfigurasi awal proyek.
 
-## Learning Laravel
+### 1\. Kloning dan Instalasi Dependensi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+Kloning repositori dan instal semua paket yang diperlukan melalui Composer.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+```bash
+git clone https://github.com/Arviaardhan/NutriMate-API-Laravel.git
+cd NutriMate-API-Laravel
+composer install
+```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2\. Konfigurasi Lingkungan
 
-## Laravel Sponsors
+Salin file contoh lingkungan, *generate* kunci aplikasi, dan atur kredensial database Anda di file `.env`.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-### Premium Partners
+#### Detail Konfigurasi Database (`.env`) 📝
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Setelah menyalin `.env.example`, Anda harus mengisi variabel koneksi database. Pastikan MySQL di XAMPP Anda sudah berjalan.
 
-## Contributing
+```dotenv
+# .env (Contoh Konfigurasi Database MySQL)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nutrimate_db_nama
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-## Code of Conduct
+| Variabel | Deskripsi | Nilai Umum (XAMPP) |
+| :--- | :--- | :--- |
+| **`DB_CONNECTION`** | Tipe koneksi database yang digunakan. | `mysql` |
+| **`DB_HOST`** | Host server database lokal Anda. | `127.0.0.1` atau `localhost` |
+| **`DB_PORT`** | Port database. | `3306` |
+| **`DB_DATABASE`** | **Nama database** yang harus Anda buat di phpMyAdmin. | *`nutrimate_db_nama`* |
+| **`DB_USERNAME`** | Nama pengguna database Anda. | `root` |
+| **`DB_PASSWORD`** | Kata sandi database. Kosong jika menggunakan konfigurasi default XAMPP. | (kosong) |
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 3\. Migrasi Database
 
-## Security Vulnerabilities
+Jalankan migrasi untuk membuat semua tabel:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan migrate
+```
 
-## License
+### 4\. Konfigurasi API & CORS
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Untuk mengaktifkan otentikasi API Token dan memastikan API dapat diakses oleh *frontend* (CORS), beberapa file konfigurasi harus disesuaikan:
+
+#### A. Konfigurasi Auth Guard (`config/auth.php`)
+
+Tambahkan *guard* `api` dengan *driver* **`token`** untuk mengaktifkan mekanisme otentikasi API Token:
+
+```php
+// config/auth.php - Bagian 'guards'
+'guards' => [
+    // ...
+    'api' => [
+        'driver' => 'token', // Menggunakan API Token
+        'provider' => 'users',
+        'hash' => false,
+    ],
+],
+```
+
+#### B. Aktivasi CORS Global (`bootstrap/app.php`)
+
+Tambahkan *import* `HandleCors` dan *prepend* sebagai *global middleware* agar API dapat diakses oleh semua *Origin*. Pastikan *routing* API juga terdaftar.
+
+```php
+// bootstrap/app.php
+
+use Illuminate\Http\Middleware\HandleCors; // Import HandleCors
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        // Pastikan baris ini ada:
+        api: __DIR__.'/../routes/api.php', 
+        // ...
+    )
+    ->withMiddleware(function (Middleware $middleware) {
+        // Prepend HandleCors agar berjalan di awal setiap request API
+        $middleware->prepend(HandleCors::class); 
+    })->create();
+```
+
+> **Catatan CORS**: Untuk kustomisasi kebijakan CORS lebih lanjut, Anda dapat menjalankan *command* `php artisan vendor:publish --tag=cors` untuk memublikasikan file `config/cors.php`.
+
+### 5\. Menjalankan Server
+
+Jalankan *server* pengembangan Laravel untuk mulai menguji *endpoint* API Anda.
+
+```bash
+php artisan serve
+```
+
+-----
+
+## 🏛️ Desain Database (Relasi Utama)
+
+Proyek ini menggunakan desain relasi **One-to-Many** di mana semua data pengguna (Log, Tujuan, Resep) terikat secara eksklusif kepada satu entitas **`User`**.
+
+| Tabel Utama | Relasi Kunci | Deskripsi |
+| :--- | :--- | :--- |
+| **`users`** | `1:M` | Basis data pengguna. Semua data turunan terikat ke `users.id`. |
+| **`goals`** | `M:1` ke `users` | Tujuan kesehatan (e.g., *maintenance*, *gain*, *loss*) per pengguna. |
+| **`activities`** | `M:1` ke `users` | Tingkat aktivitas (e.g., *sedentary*, *active*) per pengguna. |
+| **`food_logs`** | `M:1` ke `users` | Catatan Makanan Harian. Diarsipkan ke riwayat setelah 24 jam. |
+| **`activity_logs`** | `M:1` ke `users` | Catatan Aktivitas Harian. Diarsipkan ke riwayat setelah 24 jam. |
+| **`smart_meals`** | `M:1` ke `users` | Resep masakan kustom yang disimpan oleh pengguna. |
+
+-----
+
+## 🔑 Struktur API & Otentikasi
+
+Semua *route* API terdaftar dalam `routes/api.php`.
+
+### Middleware Otentikasi
+
+Sebagian besar *endpoint* yang sensitif dilindungi oleh **`ApiTokenMiddleware`**.
+
+**Cara Kerja `ApiTokenMiddleware`:**
+Middleware ini memverifikasi keberadaan dan keabsahan `api_token` yang dikirim melalui *header*:
+
+`Authorization: Bearer <token>`
+
+Jika token tidak valid atau tidak ada, respons **`401 Unauthorized`** akan dikembalikan.
+
+### Pengelompokan Endpoint
+
+| Kategori Route | Controller Terkait | Otentikasi Diperlukan? | Fungsi Utama |
+| :--- | :--- | :--- | :--- |
+| `/list` | `ListController` | Tidak | Mengambil daftar *Goal* dan *Activity* yang digunakan saat registrasi. |
+| `/register`, `/login` | `AuthController` | Tidak | Proses Otentikasi. *Register* juga memicu kalkulasi BMR. |
+| `/logout`, `/profile` | `AuthController`, `ProfileController` | **Ya** | Mengelola sesi dan informasi profil pengguna. |
+| `/dashboard` | `DashboardController` | **Ya** | Mengambil data kebutuhan nutrisi harian dan mengelola **CRUD Food/Activity Log harian**. |
+| `/history` | `HistoryController` | **Ya** | Mengambil data log makanan dan aktivitas yang sudah diarsipkan. |
+| `/smart-meal` | `SmartMealController` | **Ya** | Mengelola **CRUD** resep masakan pribadi. |
+
+-----
+
+## 💡 Fitur Inti & Alur Logika
+
+Berikut adalah fitur utama yang didukung oleh API dan alur logika yang penting untuk dipahami.
+
+### 1\. Otentikasi dan Kalkulasi Nutrisi (BMR)
+
+| Alur | Controller & Logika |
+| :--- | :--- |
+| **Register** | `AuthController@register` |
+| **Logika Inti** | Selain membuat entri `User`, *backend* melakukan **Kalkulasi Otomatis BMR** berdasarkan *data fisik* (berat, tinggi, umur) dan pilihan **Goal/Activity** pengguna. Hasilnya (total Kalori, Protein, dll.) disimpan di *database* dan menjadi referensi untuk *Dashboard*. |
+
+### 2\. Dashboard dan Siklus Log Harian
+
+| Alur | Controller & Logika |
+| :--- | :--- |
+| **Dashboard** | `DashboardController` |
+| **Log Harian** | Pengguna mencatat `food_logs` dan `activity_logs`. Data ini **hanya tampil** di *Dashboard* selama **24 jam**. |
+| **Arsip Otomatis** | Log yang melewati batas **24 jam** secara logika dianggap telah selesai dan akan **diarsipkan** untuk kemudian diakses melalui Halaman Riwayat. |
+
+### 3\. Smart Meal (Resep)
+
+| Alur | Controller & Logika |
+| :--- | :--- |
+| **Pengelolaan Resep** | `SmartMealController` |
+| **Fungsi** | Menyediakan **CRUD** penuh bagi pengguna untuk menyimpan dan mengelola resep masakan pribadi (`smart_meals`). |
+
+### 4\. Riwayat
+
+| Alur | Controller & Logika |
+| :--- | :--- |
+| **Riwayat** | `HistoryController` |
+| **Fungsi** | Menyediakan akses ke arsip permanen dari semua `food_logs` dan `activity_logs` yang telah melewati siklus 24 jam *Dashboard*. |
